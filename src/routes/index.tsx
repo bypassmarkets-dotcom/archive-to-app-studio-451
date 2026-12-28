@@ -1,23 +1,36 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: "6 ตำบล อ.วังสามหมอ — สำรวจอุดรธานี 3 มิติ" },
+      {
+        name: "description",
+        content:
+          "บินชมวังสามหมอและแลนด์มาร์กในจังหวัดอุดรธานีแบบสามมิติ เลือกสถานที่ ขับรถบัสบิน และปรับเวลาและสภาพอากาศได้",
+      },
+      { property: "og:title", content: "6 ตำบล อ.วังสามหมอ — สำรวจอุดรธานี 3 มิติ" },
+      {
+        property: "og:description",
+        content: "สำรวจอุดรธานีและแลนด์มาร์กต่าง ๆ แบบสามมิติ พร้อมทัวร์และการขับรถบัสบิน",
+      },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
+    <main className="experience-shell" aria-label="6 ตำบล อำเภอวังสามหมอ แบบสามมิติ">
+      <iframe
+        className="experience-frame"
+        data-testid="scene-experience"
+        src="/experience/index.html"
+        title="แผนที่สามมิติและทัวร์สถานที่ในจังหวัดอุดรธานี"
+        allow="fullscreen; gamepad; accelerometer; gyroscope; autoplay"
       />
-    </div>
+    </main>
   );
 }

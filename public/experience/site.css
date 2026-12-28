@@ -1,0 +1,114 @@
+/* What the province's page adds to style.css: the one line of words, the two sheets over it, and the camera shots. */
+:root { --glide: cubic-bezier(0.22, 0.8, 0.24, 1); --sheet: rgba(13, 17, 22, 0.9); --line: rgba(255, 255, 255, 0.16); --quiet: #b9c0c9; }
+#c { inset: auto; left: var(--fx, 0); top: var(--fy, 0); width: var(--fw, 100%); height: var(--fh, 100%); }
+.framed { background: #000; }
+.framed header, .framed #dock, .framed #names, .framed #credits, .framed #hint { display: none; }
+#where { text-wrap: balance; }
+
+/* ---- the bar: two things to do on the left, three things to open on the right ---- */
+#dock { position: fixed; inset: auto 0 0; padding: 72px var(--edge) 38px; pointer-events: none; text-shadow: var(--shade);
+  background: linear-gradient(rgba(8, 11, 16, 0), rgba(8, 11, 16, 0.5)); }
+#bar { display: flex; align-items: center; gap: 28px; }
+#goto { margin-left: auto; }
+#dock button, #wings button { position: relative; flex: none; height: 44px; white-space: nowrap; pointer-events: auto; }
+/* the one thing this page is for looks like a button; the rest are words */
+#dock #fly { padding: 0 22px; border-radius: 22px; background: #fff; color: var(--ink); font-weight: 500; text-shadow: none; transition: background 0.25s, transform 0.25s var(--glide); }
+#dock #fly:hover { background: #ffe3ef; }
+#dock #fly:active { transform: scale(0.97); }
+/* a thin line under a word: grey when you could, pink when it is on */
+#dock button:not(#fly)::after, #wings button::after { content: ''; position: absolute; left: 0; right: 0; bottom: 8px; height: 2px; background: var(--lit);
+  transform: scaleX(0); transform-origin: left; transition: transform 0.35s var(--glide); }
+/* short words such as ฝน are wider to the finger than to the eye */
+#dock button::before { content: ''; position: absolute; inset: 0 -9px; }
+#dock button:not(#fly):hover::after { background: rgba(255, 255, 255, 0.75); transform: none; }
+#dock button:not(#fly):is([aria-pressed='true'], [aria-checked='true'], [aria-current='true'], [aria-expanded='true'])::after,
+#wings button:active::after { background: var(--lit); transform: none; }
+
+/* ---- the two sheets: they rise from the word that opened them ---- */
+#go, #tune { position: absolute; right: var(--edge); bottom: 94px; width: min(680px, calc(100vw - 2 * var(--edge))); max-height: calc(100vh - 130px); max-height: calc(100dvh - 130px);
+  overflow: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, 0.3) transparent;
+  padding: 18px 24px 20px; border-radius: 14px; background: var(--sheet); text-shadow: none;
+  opacity: 0; visibility: hidden; transform: translateY(14px); transition: opacity 0.22s, transform 0.4s var(--glide), visibility 0s 0.4s; }
+#tune { width: min(440px, calc(100vw - 2 * var(--edge))); }
+.go #go, .more #tune { opacity: 1; visibility: visible; transform: none; pointer-events: auto; transition-delay: 0s; }
+#dock h2 { margin: 0; font-size: 13px; font-weight: 400; color: var(--quiet); }
+#find { position: relative; }
+#hits { position: absolute; z-index: 1; left: 0; right: 0; top: 100%; background: #1b2129; border-radius: 0 0 8px 8px; }
+#scenes { display: flex; flex-wrap: wrap; gap: 0 24px; margin: 10px 0 12px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+#dock #scenes button { font-size: 17px; }
+#places { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 0 20px; }
+#places:has(> div) { display: flex; gap: 0 22px; justify-content: space-between; }
+#places > div { display: flex; flex-direction: column; align-items: flex-start; }
+#places button { justify-self: start; max-width: 100%; }
+#dock #places button { height: 40px; }
+#dock #places button::after { bottom: 6px; }
+#day, #sky, #look, #rest { display: flex; align-items: center; gap: 0 24px; }
+#day, #sky, #look { margin-bottom: 8px; }
+#day { gap: 0 16px; }
+#clock { flex: none; font-variant-numeric: tabular-nums; }
+#rest { padding-top: 6px; border-top: 1px solid var(--line); color: var(--quiet); }
+
+/* ---- getting out of the way ---- */
+#credits { bottom: 13px; }
+/* on the first picture the ways in stay, and nothing else */
+.invite.rest:not(.bare) #dock { opacity: 1; }
+.invite.rest:not(.bare) #dock :is(#fly, #tour, #goto) { pointer-events: auto; }
+#shoot, #more { transition: opacity 0.5s; }
+.invite.rest:not(.go, .more) :is(#shoot, #more) { opacity: 0; }
+/* an open sheet keeps everything in it */
+:is(.go, .more).rest:not(.bare) :is(#dock, #find) { opacity: 1; pointer-events: auto; }
+.invite #dock { background: linear-gradient(rgba(8, 11, 16, 0), rgba(8, 11, 16, 0.46)); }
+/* at a landmark its name and story stay when the controls go */
+.rest.at:not(.bare):not(.fly) header { opacity: 1; }
+/* the story is small type and may lie on sunlit roofs */
+header::before { height: 210px; background: linear-gradient(rgba(8, 11, 16, 0.6), rgba(8, 11, 16, 0.38) 55%, rgba(8, 11, 16, 0)); }
+/* with a mouse the hint stands in the sky, clear of the dock and of the bus */
+@media (pointer: fine) and (min-height: 481px) { #hint { top: 112px; bottom: auto; } }
+@media (pointer: fine) and (min-height: 481px) and (max-width: 900px) { #hint { top: 190px; } }
+
+/* ---- camera shots ---- */
+#studio { position: fixed; right: 0; top: 0; bottom: 0; width: 330px; padding: 22px 24px; overflow: auto; background: var(--sheet); z-index: 5; animation: slide 0.45s var(--glide); }
+@keyframes slide { from { transform: translateX(40px); opacity: 0; } }
+@keyframes rise { from { transform: translateY(40px); opacity: 0; } }
+#studio h2 { margin: 0 0 4px; font-size: 20px; font-weight: 500; }
+#studio p { margin: 8px 0 0; font-size: 13px; color: var(--quiet); }
+#ratio { display: flex; gap: 24px; }
+#ratio button, #studioClose { height: 44px; border-bottom: 2px solid transparent; }
+#ratio button[aria-checked='true'] { border-color: var(--lit); }
+#shots { list-style: none; margin: 12px 0 0; padding: 0; }
+#shots button { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; width: 100%; min-height: 44px; padding: 10px 0; text-align: left; line-height: 1.35; border-top: 1px solid var(--line); }
+#shots button:hover { color: var(--lit); }
+#shots small { flex: none; font-size: 13px; color: var(--quiet); }
+#studioClose { position: sticky; bottom: -22px; width: 100%; height: 52px; margin-top: 4px; text-align: left; background: #0d1116; box-shadow: 0 0 0 1px #0d1116; }
+.rolling #studio, .rolling #hint { display: none; }
+.go #hint, .more #hint { visibility: hidden; }
+.rolling, .rolling #c { cursor: none; }
+/* nothing shines through the panel of the shots */
+body:has(#studio:not([hidden])) :is(#dock, #credits, #hint) { visibility: hidden; }
+
+/* ---- phones ---- */
+@media (max-width: 680px) {
+  #bar { gap: 8px; justify-content: space-between; }
+  #goto { margin: 0; }
+  #dock #fly { padding: 0 15px; }
+  #dock #bar button::before { inset: 0 -7px; }
+  #shoot span { display: none; }
+  #go, #tune { left: 10px; right: 10px; width: auto; max-height: min(66vh, 560px); padding: 14px 18px 16px; }
+  #scenes { gap: 0 20px; }
+  #places:has(> div) { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 16px; }
+  #dock #places button { height: 44px; overflow: hidden; text-overflow: ellipsis; }
+  #day { flex-wrap: wrap; }
+  #time { flex: 1 1 60%; }
+  #look { flex-wrap: wrap; }
+  #fact { display: block; max-width: 38ch; }
+}
+@media (max-width: 700px) {
+  #studio { top: auto; left: 0; width: auto; max-height: 58vh; background: rgba(13, 17, 22, 0.97); border-radius: 14px 14px 0 0; animation-name: rise; }
+}
+@media (max-width: 680px) and (orientation: portrait) { #hint { top: 250px; } }
+@media (max-height: 480px) {
+  #dock { padding: 40px var(--edge) 26px; }
+  #credits { bottom: 5px; }
+  #go, #tune { bottom: 74px; max-height: calc(100vh - 88px); max-height: calc(100dvh - 88px); padding: 12px 20px; }
+  .invite #hint { top: 22px; bottom: auto; }
+}

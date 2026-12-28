@@ -28,3 +28,5 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+Keep the migrated 3D explorer as a static app under `public/experience` so its relative module-worker and map-data URLs remain intact inside the Lovable shell.

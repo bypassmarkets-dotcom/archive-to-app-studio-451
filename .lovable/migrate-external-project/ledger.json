@@ -1,0 +1,20 @@
+{
+  "source": "code-archive",
+  "capabilities": [
+    {"capability": "application code", "source": "standalone HTML/CSS/JavaScript with Three.js", "outcome": "migrate", "status": "verified", "next_action": "Original 3D scene, visual controls, and workers load and render in the Lovable preview."},
+    {"capability": "schema", "source": "none detected", "outcome": "none", "status": "verified", "next_action": "none"},
+    {"capability": "records", "source": "bundled static map and scene datasets; no external application database detected", "outcome": "migrate", "status": "verified", "next_action": "All five bundled destination indexes and the original city dataset load through their mapped asset paths."},
+    {"capability": "auth identities", "source": "none detected", "outcome": "none", "status": "verified", "next_action": "none"},
+    {"capability": "authorization", "source": "none detected", "outcome": "none", "status": "verified", "next_action": "none"},
+    {"capability": "uploaded file bytes", "source": "bundled 3D scene images, terrain tiles, covers, and Three.js library", "outcome": "migrate", "status": "verified", "next_action": "All 156 dataset, cover, terrain, and satellite-texture assets have Lovable CDN pointers; a preview terrain tile loaded successfully."},
+    {"capability": "visitor preferences", "source": "localStorage and sessionStorage values for previous place, graphics quality, and lighting", "outcome": "preserve", "status": "verified", "next_action": "Original browser-local preference storage remains in the source application; it continues automatically on the same origin and is origin-bound by browser design."},
+    {"capability": "external providers", "source": "Google Fonts stylesheet; optional map proxy enabled only on the source Vercel hostname", "outcome": "preserve", "status": "verified", "next_action": "Google Fonts loaded in preview; the Vercel-only proxy is not enabled on Lovable and the bundled CDN datasets replace its asset path."},
+    {"capability": "public endpoints", "source": "main scene scripts conditionally call /mark/*.txt only when a host-provided self.va flag is present; no marker handler or flag appears in the archive", "outcome": "preserve", "status": "pending", "next_action": "The original conditional caller remains in the migrated scene code; confirm whether the former host enabled this optional progress marker and provide its endpoint behavior if it must remain active."},
+    {"capability": "callbacks", "source": "none detected", "outcome": "none", "status": "verified", "next_action": "none"},
+    {"capability": "webhooks", "source": "none detected", "outcome": "none", "status": "verified", "next_action": "none"},
+    {"capability": "schedules", "source": "none detected", "outcome": "none", "status": "verified", "next_action": "none"},
+    {"capability": "secrets", "source": "none detected", "outcome": "none", "status": "verified", "next_action": "none"},
+    {"capability": "cutover", "source": "source code includes a Vercel-only proxy hostname, but the archive contains no DNS or domain ownership configuration", "outcome": "pending", "status": "pending", "next_action": "Publish the preview and identify the production hostname before changing any public URL."},
+    {"capability": "verification", "source": "Lovable preview", "outcome": "verify", "status": "pending", "next_action": "The first 3D scene renders and its buttons are on top in hit-testing, but headless Chromium times out when triggering clicks/evaluations after WebGL rendering; verify weather, destination, and landmark interaction in a standard browser."}
+  ]
+}
