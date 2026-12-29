@@ -13,7 +13,7 @@
 <script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
 <script>
 // which of the places is on: the hash names a place (#lotus) or one of its landmarks (#ban-diam)
-const PLACES = [{"id":"udon","name":"ตัวเมืองอุดรธานี","spots":["nong-prajak","thung-si-mueang","lak-mueang","prachak","pu-ya","nong-bua","pho","ud-town","station","central","nong-sim","airport"]},{"id":"lotus","name":"ทะเลบัวแดง","spots":["talay-bua-daeng","ban-diam","klang-bueng","nong-han"]},{"id":"khamchanod","name":"คำชะโนด","spots":["kham-chanod","naga-bridge","wat-siri-suttho"]},{"id":"banchiang","name":"บ้านเชียง","spots":["museum","bueng-na-kham","village"]},{"id":"wangsammo","name":"วังสามหมอ","spots":["t-wangsammo","t-nongkung","t-phasuk","t-bayao","t-nongyasai","t-khamkhoksung","forest-park","phan-chat-lake","wat-sumontha","wat-phathep","nong-waeng","city-pillar","crocodile","wat-burapha","fresh-market","district-office","hospital","school","junction","lam-pao","lam-phan-chat"],"groups":[["6 ตำบล","t-"],["ธรรมชาติ","forest-park phan-chat-lake lam-pao lam-phan-chat nong-waeng"],["วัด ศาล ตำนาน","wat-sumontha wat-phathep wat-burapha city-pillar crocodile"],["ในเมือง","fresh-market district-office hospital school junction"]]}];
+const PLACES = [{"id":"wangsammo","name":"วังสามหมอ","spots":["t-wangsammo","t-nongkung","t-phasuk","t-bayao","t-nongyasai","t-khamkhoksung","forest-park","phan-chat-lake","wat-sumontha","wat-phathep","nong-waeng","city-pillar","crocodile","wat-burapha","fresh-market","district-office","hospital","school","junction","lam-pao","lam-phan-chat"],"groups":[["6 ตำบล","t-"],["ธรรมชาติ","forest-park phan-chat-lake lam-pao lam-phan-chat nong-waeng"],["วัด ศาล ตำนาน","wat-sumontha wat-phathep wat-burapha city-pillar crocodile"],["ในเมือง","fresh-market district-office hospital school junction"]]},{"id":"udon","name":"ตัวเมืองอุดรธานี","spots":["nong-prajak","thung-si-mueang","lak-mueang","prachak","pu-ya","nong-bua","pho","ud-town","station","central","nong-sim","airport"]},{"id":"lotus","name":"ทะเลบัวแดง","spots":["talay-bua-daeng","ban-diam","klang-bueng","nong-han"]},{"id":"khamchanod","name":"คำชะโนด","spots":["kham-chanod","naga-bridge","wat-siri-suttho"]},{"id":"banchiang","name":"บ้านเชียง","spots":["museum","bueng-na-kham","village"]}];
 let kept = '';
 try { kept = sessionStorage.getItem('place') || ''; } catch {} // where a reload does not bring the hash back
 const at = decodeURIComponent(location.hash.slice(1)) || kept,
@@ -143,7 +143,7 @@ self.MAP_ASSETS_READY = (async () => {
   <p>หน้านี้ปรับความละเอียดตามแรงเครื่องเอง ถ้ายังกระตุกให้กด เน้นลื่น</p>
   <p id="diag"></p>
   <h3>แหล่งข้อมูล</h3>
-  <ul id="sources"><li>Fly around Bangkok (MIT), three.js (MIT), earcut (ISC)</li></ul>
+  <ul id="sources"><li data-extras="wangsammo" hidden>ขอบเขตตำบล: กรมแผนที่ทหาร (Royal Thai Survey Department) ผ่าน OCHA HDX (CC BY-IGO) ลดรายละเอียดเส้นแล้ว ชื่อหมู่บ้าน: OpenStreetMap contributors (ODbL)</li><li>Fly around Bangkok (MIT), three.js (MIT), earcut (ISC)</li></ul>
   <form method="dialog"><button>ปิด</button></form>
 </dialog>
 
@@ -256,6 +256,15 @@ self.MAP_ASSETS_READY = (async () => {
     else if (body.contains('go') && e.target !== $('q')) (e.stopImmediatePropagation(), go(false), $('goto').focus());
   }, true);
   document.addEventListener('pointerdown', () => playing && done(), true);
+  // Wang Sam Mo has its own small map; it listens before the engine starts
+  if (HERE.id === 'wangsammo') {
+    for (const src of ['district-data.js', 'district.js']) {
+      const d = document.createElement('script');
+      d.src = src;
+      d.async = false;
+      document.body.append(d);
+    }
+  }
   const s = document.createElement('script');
   s.type = 'module';
   s.src = HERE.id + '/js/main.js';

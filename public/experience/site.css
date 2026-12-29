@@ -112,3 +112,26 @@ body:has(#studio:not([hidden])) :is(#dock, #credits, #hint) { visibility: hidden
   #go, #tune { bottom: 74px; max-height: calc(100vh - 88px); max-height: calc(100dvh - 88px); padding: 12px 20px; }
   .invite #hint { top: 22px; bottom: auto; }
 }
+
+/* ---- the small map of Wang Sam Mo (district.js) ---- */
+#district h2 { margin: 0 0 6px; font-size: 13px; font-weight: 500; color: #fff; }
+#dock #district h2 { color: #fff; }
+#district svg { display: block; width: 100%; height: auto; }
+#district p { margin: 6px 0 0; font-size: 12px; color: var(--quiet); }
+#district .tambon { fill: rgba(255, 255, 255, 0.07); stroke: rgba(255, 255, 255, 0.55); stroke-width: 1px; vector-effect: non-scaling-stroke; cursor: pointer; pointer-events: auto; }
+#district .tambon:hover { fill: rgba(255, 255, 255, 0.2); }
+#district .tambon.here { fill: rgba(255, 126, 176, 0.34); }
+#district .tambon:focus-visible { stroke: #fff; stroke-width: 3px; outline: none; }
+#district text { fill: #fff; text-anchor: middle; pointer-events: none; paint-order: stroke; stroke: rgba(8, 11, 16, 0.75); stroke-width: 3px; vector-effect: non-scaling-stroke; }
+#district .village { fill: #ffd56b; cursor: pointer; pointer-events: auto; }
+#district .village .reach { fill: transparent; }
+#district .village:hover circle:not(.reach) { fill: #fff; }
+#district .eye { fill: #fff; stroke: var(--lit); stroke-width: 1.5px; vector-effect: non-scaling-stroke; pointer-events: none; }
+#district.card { position: fixed; top: 16px; right: var(--edge); width: 224px; padding: 12px; border-radius: 12px; background: var(--sheet); transition: opacity 0.5s, visibility 0s; }
+#go #district { max-width: 220px; margin: 12px auto 0; text-align: center; }
+/* it leaves with the rest of the controls, and gives way to the sheets and the shots */
+.rest #district.card { opacity: 0; pointer-events: none; transition-duration: 1.4s; }
+.rest #district.card * { pointer-events: none; }
+.go #district.card, .more #district.card, .bare #district, .clean #district, .framed #district, body:has(#studio:not([hidden])) #district.card { display: none; }
+/* on a large touch screen the card would lie under the flying fingers */
+@media (pointer: coarse) { .fly #district.card { display: none; } }
